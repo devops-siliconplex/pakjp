@@ -53,6 +53,7 @@
        
         processing: true,
         serverSide: true,
+        order: [[0, 'desc']],
         ajax: "{{ route('article_tracking.index') }}",
         columns: [
             {data: 'id', name: 'id'},

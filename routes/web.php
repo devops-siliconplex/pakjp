@@ -89,6 +89,7 @@ Route::get('contact-us', function () {
 });
 Route::post('submission-form', [ArticleController::class, 'submission_form'])->name('submission_form');
 Route::get('single-article', [ArticleController::class, 'single_article']);
+Route::get('cite/{id}/{format}', [ArticleController::class, 'downloadCitation'])->name('cite.download');
 
 /******************************** end Website Routes **********************/
 

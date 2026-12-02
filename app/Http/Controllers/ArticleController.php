@@ -127,10 +127,15 @@ class ArticleController extends Controller
     public function previous(){
         $volume = $this->articleRepository->getMaxVolume(0,1);
         $issue = $this->articleRepository->getMaxIssue($volume,0,1);
-        if($issue == 1)
+        if($issue == 1){
             $volume--;
-        else
+            if($volume > 0){
+                $issue = $this->articleRepository->getMaxIssue($volume,0,1);
+            }
+        }
+        else{
             $issue--;
+        }
 
         $articles = $this->articleRepository->getArticles($volume,$issue,0,1);
         $type = WpArticle::PREVIOUS;
@@ -436,6 +441,108 @@ class ArticleController extends Controller
         } catch(Exception $e){
             return redirect()->back()->with('error',$e->getMessage());
         }
-        
+
+    }
+
+    public function downloadCitation($id, $format){
+        $article = WpArticle::findOrFail($id);
+
+        $journal = 'Pakistan Journal of Pharmacology';
+        $title = trim((string) $article->title);
+        $year = $article->issue_date ? date('Y', strtotime($article->issue_date)) : '';
+        $volume = trim((string) $article->volume);
+        $issue = trim((string) $article->issue);
+        $pages = trim((string) $article->pages);
+        $doi = trim((string) $article->doi);
+        $keywords = trim((string) $article->keywords);
+        $abstract = trim((string) $article->description);
+
+        // Split authors (comma separated in wp_article.author)
+        $authors = array_values(array_filter(array_map('trim', explode(',', (string) $article->author))));
+
+        // Split page range into start/end
+        $startPage = $endPage = '';
+        if ($pages) {
+            $parts = preg_split('/\s*[-–]\s*/', $pages);
+            $startPage = $parts[0] ?? '';
+            $endPage = $parts[1] ?? '';
+        }
+
+        $keywordList = array_values(array_filter(array_map('trim', preg_split('/[;,]/', $keywords))));
+
+        switch (strtolower($format)) {
+            case 'ris':
+            case 'mendeley':
+            case 'zotero':
+                $lines = ['TY  - JOUR'];
+                foreach ($authors as $au) {
+                    $lines[] = 'AU  - ' . $au;
+                }
+                $lines[] = 'TI  - ' . $title;
+                $lines[] = 'JO  - ' . $journal;
+                if ($volume) $lines[] = 'VL  - ' . $volume;
+                if ($issue) $lines[] = 'IS  - ' . $issue;
+                if ($startPage) $lines[] = 'SP  - ' . $startPage;
+                if ($endPage) $lines[] = 'EP  - ' . $endPage;
+                if ($year) $lines[] = 'PY  - ' . $year;
+                if ($doi) $lines[] = 'DO  - ' . $doi;
+                foreach ($keywordList as $kw) {
+                    $lines[] = 'KW  - ' . $kw;
+                }
+                if ($abstract) $lines[] = 'AB  - ' . $abstract;
+                $lines[] = 'ER  - ';
+                $content = implode("\r\n", $lines) . "\r\n";
+                $ext = 'ris';
+                $mime = 'application/x-research-info-systems';
+                break;
+
+            case 'bibtex':
+                $bibAuthors = implode(' and ', $authors);
+                $bibPages = $endPage ? $startPage . '--' . $endPage : $pages;
+                $content = "@article{pakjp" . $article->id . ",\n";
+                $content .= "  author  = {" . $bibAuthors . "},\n";
+                $content .= "  title   = {" . $title . "},\n";
+                $content .= "  journal = {" . $journal . "},\n";
+                if ($volume) $content .= "  volume  = {" . $volume . "},\n";
+                if ($issue) $content .= "  number  = {" . $issue . "},\n";
+                if ($bibPages) $content .= "  pages   = {" . $bibPages . "},\n";
+                if ($year) $content .= "  year    = {" . $year . "},\n";
+                if ($doi) $content .= "  doi     = {" . $doi . "},\n";
+                $content .= "}\n";
+                $ext = 'bib';
+                $mime = 'application/x-bibtex';
+                break;
+
+            case 'endnote':
+                $lines = ['%0 Journal Article'];
+                foreach ($authors as $au) {
+                    $lines[] = '%A ' . $au;
+                }
+                $lines[] = '%T ' . $title;
+                $lines[] = '%J ' . $journal;
+                if ($volume) $lines[] = '%V ' . $volume;
+                if ($issue) $lines[] = '%N ' . $issue;
+                if ($pages) $lines[] = '%P ' . $pages;
+                if ($year) $lines[] = '%D ' . $year;
+                if ($doi) $lines[] = '%R ' . $doi;
+                foreach ($keywordList as $kw) {
+                    $lines[] = '%K ' . $kw;
+                }
+                if ($abstract) $lines[] = '%X ' . $abstract;
+                $content = implode("\r\n", $lines) . "\r\n";
+                $ext = 'enw';
+                $mime = 'application/x-endnote-refer';
+                break;
+
+            default:
+                abort(404);
+        }
+
+        $fileName = 'citation_' . $article->id . '.' . $ext;
+
+        return response($content, 200, [
+            'Content-Type' => $mime,
+            'Content-Disposition' => 'attachment; filename="' . $fileName . '"',
+        ]);
     }
 }

@@ -79,6 +79,7 @@
         // },
         processing: true,
         serverSide: true,
+        order: [[0, 'desc']],
         ajax: "{{ route('articles.index') }}",
         columns: [
             {data: 'id', name: 'id'},

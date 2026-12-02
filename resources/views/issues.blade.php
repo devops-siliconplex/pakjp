@@ -32,10 +32,14 @@
                 //     $volume = $wpdb->get_var("SELECT MAX(volume) FROM wp_article where type=0 AND is_active = 1 ");
                 //   $issue = $wpdb->get_var("SELECT MAX(issue) FROM wp_article where volume =".$volume . " AND type=0 AND is_active = 1 ");
                 //   $articles = $wpdb->get_results("SELECT * FROM wp_article WHERE volume = ".$volume." AND issue = ".$issue ." AND is_active = 1 AND type=0 order by article_num");
-                if (isset($volume)) {
+                if (isset($volume) && count($articles) > 0) {
                     echo '<span class="issues_title">Volume : ' . $volume . ', Issue : ' . $issue . ',' . date('M  Y', strtotime($articles[0]->issue_date)) . '</span>';
                 }
-                
+
+                if (count($articles) == 0) {
+                    echo '<p>No articles are available in this issue yet.</p>';
+                }
+
                 ?>
                 <ul class="latest-article" style="padding:0px">
                     <?php for($i=0; $i< count($articles); $i++){
