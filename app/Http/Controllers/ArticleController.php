@@ -289,7 +289,7 @@ class ArticleController extends Controller
                     $option.='<span>DOI : <a href="'. $doi .'" >'. $doi .'</a></span><br>';
                 }
     
-                $option.="<span><a href='".url('')."/?page_id=276&id=".$atID ."'><i>[View Abstract]</i></a>&nbsp;
+                $option.="<span><a href='".url('single-article')."?id=".$atID ."'><i>[View Abstract]</i></a>&nbsp;
     
                 <a href='".$atPath."'><i>[View Complete Article]</i></a>
     
