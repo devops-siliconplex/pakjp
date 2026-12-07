@@ -5965,7 +5965,7 @@ z-index:99999999;
 }
 }
 /* Citation download dropdown */
-.cite-dropdown {
+/* .cite-dropdown {
     position: relative;
     display: inline-block;
 }
@@ -5999,10 +5999,10 @@ z-index:99999999;
     z-index: 9999;
     border-radius: 3px;
     overflow: hidden;
-}
+} */
 
 /* Invisible bridge so hover is never lost between button and dropdown */
-.cite-dropdown::after {
+/* .cite-dropdown::after {
     content: '';
     display: none;
     position: absolute;
@@ -6034,4 +6034,4 @@ z-index:99999999;
 
 .cite-dropdown:hover .cite-btn {
     background-color: #005e7d;
-}
+} */

@@ -282,6 +282,55 @@
         .default-main-height {
             height: 37em;
         }
+
+        /* Citation download dropdown */
+        .cite-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .cite-dropdown-content {
+            display: none;
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            background-color: #fff;
+            min-width: 140px;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.25);
+            z-index: 9999;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .cite-dropdown::after {
+            content: '';
+            display: none;
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            width: 100%;
+            height: 8px;
+        }
+
+        .cite-dropdown:hover::after {
+            display: block;
+        }
+
+        .cite-dropdown-content a {
+            color: #333 !important;
+            padding: 9px 14px;
+            text-decoration: none;
+            display: block;
+            font-size: 13px;
+        }
+
+        .cite-dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+
+        .cite-dropdown:hover .cite-dropdown-content {
+            display: block;
+        }
     </style>
     <link rel="stylesheet" id="business-point-style-css"
         href="{{ url('assets') }}/style.css" type="text/css" media="all">
