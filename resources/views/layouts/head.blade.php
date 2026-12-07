@@ -285,6 +285,8 @@
     </style>
     <link rel="stylesheet" id="business-point-style-css"
         href="{{ url('assets') }}/style.css" type="text/css" media="all">
+    <link rel="stylesheet"
+        href="{{ url('admin/assets/vendors/font-awesome/css/font-awesome.min.css') }}" type="text/css" media="all">
     <link rel="https://api.w.org/" href="https://www.pakjp.pk/wp-json/">
     <link rel="alternate" type="application/json" href="https://www.pakjp.pk/wp-json/wp/v2/pages/7">
     <link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.pakjp.pk/xmlrpc.php?rsd">

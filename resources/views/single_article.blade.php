@@ -109,9 +109,7 @@
                             <a href="<?php echo $atPath; ?>"><i>[View Complete Article]</i></a>
                             &nbsp;&nbsp;
                             <span class="cite-dropdown">
-                                <button class="cite-btn" type="button">
-                                    <i class="fa fa-quote-right" style="margin-right:6px;"></i> Citation Download
-                                </button>
+                                <a href="javascript:void(0)"><i>[Download Citation]</i></a>
                                 <span class="cite-dropdown-content">
                                     <a href="{{ url('cite/' . $atID . '/ris') }}">RIS</a>
                                     <a href="{{ url('cite/' . $atID . '/bibtex') }}">BibTeX</a>

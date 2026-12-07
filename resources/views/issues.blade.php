@@ -74,7 +74,18 @@
                                 <?php }?>
                                 <span><a href="{{ url('single-article') . '?id=' . $atID }}"><i>[View
                                             Abstract]</i></a>&nbsp;
-                                    <a href="<?php echo $atPath; ?>"><i>[View Complete Article]</i></a> </span><br>
+                                    <a href="<?php echo $atPath; ?>"><i>[View Complete Article]</i></a>&nbsp;
+                                    <span class="cite-dropdown">
+                                        <a href="javascript:void(0)"><i>[Download Citation]</i></a>
+                                        <span class="cite-dropdown-content">
+                                            <a href="{{ url('cite/' . $atID . '/ris') }}">RIS</a>
+                                            <a href="{{ url('cite/' . $atID . '/bibtex') }}">BibTeX</a>
+                                            <a href="{{ url('cite/' . $atID . '/endnote') }}">EndNote</a>
+                                            <a href="{{ url('cite/' . $atID . '/mendeley') }}">Mendeley</a>
+                                            <a href="{{ url('cite/' . $atID . '/zotero') }}">Zotero</a>
+                                        </span>
+                                    </span>
+                                </span><br>
                             </div>
                             <div style="clear:both"></div>
                     </li>
